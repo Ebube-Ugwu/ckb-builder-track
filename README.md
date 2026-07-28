@@ -15,3 +15,4 @@
 - [Week 9](/weekly-reports/week9.md)
 - [Week 10](/weekly-reports/week10.md)
 - [Week 11](/weekly-reports/week11.md)
+- [Week 12](/weekly-reports/week12.md)
