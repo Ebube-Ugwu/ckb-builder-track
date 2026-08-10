@@ -7,11 +7,9 @@
 
 Week 12 ended with the ROSCA idea knocked down and no capstone locked. This week was about repairing that, in two parts.
 
-The first part was study. Neon had pointed me at **iCKB** and I had been describing it in vague terms ("liquid DAO deposits") without really understanding the mechanism. So I sat down with the whitepaper and the protocol repo properly this time.
+The first part was study. Neon had pointed me at **iCKB** and I had been describing it in vague terms ("liquid DAO deposits") without really understanding the mechanism. So I carefully went through the white paper and the other ickb resources (github/ website).
 
-The second part was conversation. I kept talking to other CKBuilders about what to actually build, and looked closely at **BlackBox**, an all-in-one fiat and crypto point-of-sale terminal being built on CKB. Those two threads left me with three concrete capstone candidates instead of one shaky one.
-
-Still not a flashy demo week, but this is the week the ideas finally got specific enough to be argued about.
+The second part was conversation. I kept talking to other CKBuilders (Pascal, Truth, Jr, Phill) about what to actually build, and looked closely at **BlackBox**, an all-in-one fiat and crypto point-of-sale terminal being built on CKB. Those two threads left me with three concrete capstone candidates instead of one shaky one.
 
 ---
 
@@ -21,7 +19,7 @@ Most of my reading time went here. The high-level pitch is easy: Nervos DAO pays
 
 What I did not appreciate until reading the actual proposal is how much of the design exists to work around L1 constraints. A few things stood out.
 
-**CKB is the inflating asset, iCKB is the stable one.** This inverted my mental model. I had assumed iCKB accrues value like a receipt token. It is the opposite framing: 1 CKB was worth 1 iCKB at genesis and is worth progressively _less_ over time, at exactly the DAO issuance rate. The comparison the whitepaper makes is to Compound's cTokens.
+**CKB is the inflating asset, iCKB is the stable one.** This inverted my mental model. I had assumed iCKB accrues value like a receipt token (similar to how most fiat implementations work). It is the opposite framing: 1 CKB was worth 1 iCKB at genesis and is worth progressively _less_ over time, at exactly the DAO issuance rate. The comparison the whitepaper makes is to Compound's cTokens.
 
 **The rate is not an oracle, it is arithmetic.** Every block header carries an accumulated rate (`AR`) in its `dao` field, and the ratio `AR_n / AR_m` gives the yield of 1 CKB deposited at block `m` and withdrawn at `n`. So the peg is deterministic. There is no price feed and nothing to manipulate. The residual risk is contract exploitation, not rate manipulation.
 
@@ -144,8 +142,8 @@ What I need to resolve next:
 
 ## Week 14
 
-- Reach out to the BlackBox developer about the NFC companion app idea and scope it properly
+- Reach out to the BlackBox developer(Phill) about the NFC companion app idea and scope it properly
 - Decide whether the iCKB angle is a standalone dApp or the yield layer inside SafeLock
 - Write up a short design sketch for the leading candidate rather than only discussing it verbally
-- Run the chosen idea past Neon and Phroi before starting implementation
+- Run the chosen idea past Neon and Phroi(if ickb will be utilized) before starting implementation
 - Lock the capstone choice this week
