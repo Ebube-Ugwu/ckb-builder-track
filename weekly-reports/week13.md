@@ -43,6 +43,8 @@ It also gave me more respect for Phroi's week 12 criticism. He built a system th
 
 ## Looking at BlackBox
 
+![](../images/week-13/blackbox.jpg)
+
 The other half of the week was BlackBox: an all-in-one fiat and crypto point-of-sale terminal built on CKB, with a public fortnightly dev log at [blackbox.wyltekindustries.com](http://blackbox.wyltekindustries.com/).
 
 I read back through the wave 2 entries and it is a genuinely serious hardware project, not a demo. Some of what is already shipped:
