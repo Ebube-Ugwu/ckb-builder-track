@@ -21,11 +21,11 @@ Most of my reading time went here. The high-level pitch is easy: Nervos DAO pays
 
 What I did not appreciate until reading the actual proposal is how much of the design exists to work around L1 constraints. A few things stood out.
 
-**CKB is the inflating asset, iCKB is the stable one.** This inverted my mental model. I had assumed iCKB accrues value like a receipt token. It is the opposite framing: 1 CKB was worth 1 iCKB at genesis and is worth progressively *less* over time, at exactly the DAO issuance rate. The comparison the whitepaper makes is to Compound's cTokens.
+**CKB is the inflating asset, iCKB is the stable one.** This inverted my mental model. I had assumed iCKB accrues value like a receipt token. It is the opposite framing: 1 CKB was worth 1 iCKB at genesis and is worth progressively _less_ over time, at exactly the DAO issuance rate. The comparison the whitepaper makes is to Compound's cTokens.
 
 **The rate is not an oracle, it is arithmetic.** Every block header carries an accumulated rate (`AR`) in its `dao` field, and the ratio `AR_n / AR_m` gives the yield of 1 CKB deposited at block `m` and withdrawn at `n`. So the peg is deterministic. There is no price feed and nothing to manipulate. The residual risk is contract exploitation, not rate manipulation.
 
-**Deposits need two phases, and the reason is subtle.** Minting needs the AR from the deposit's own block header, but CKB scripts are off-chain deterministic and cannot read the header of the block they are being included in. So phase 1 writes a *receipt cell* recording the raw amount, and phase 2 converts that receipt into xUDT tokens once the header actually exists and can be referenced via `HeaderDeps`. That constraint is invisible from the outside but shapes the entire flow.
+**Deposits need two phases, and the reason is subtle.** Minting needs the AR from the deposit's own block header, but CKB scripts are off-chain deterministic and cannot read the header of the block they are being included in. So phase 1 writes a _receipt cell_ recording the raw amount, and phase 2 converts that receipt into xUDT tokens once the header actually exists and can be referenced via `HeaderDeps`. That constraint is invisible from the outside but shapes the entire flow.
 
 **Standard deposit size is 100,000 iCKB, and it is denominated in iCKB deliberately.** If it were CKB-denominated, interest would make every deposit made at a different moment a slightly different size and they would stop being interchangeable. Uniform sizing is what lets anyone withdraw against anyone else's deposit.
 
@@ -37,10 +37,6 @@ The design lesson I took from all of this: the interesting engineering is in the
 
 It also gave me more respect for Phroi's week 12 criticism. He built a system that removes trust rather than relocating it, which is exactly the bar he was holding my ROSCA idea to.
 
-<!-- Add screenshots to ../images/week-13/ and uncomment
-![iCKB whitepaper](../images/week-13/ickb-whitepaper.png)
-
-![iCKB protocol repository](../images/week-13/ickb-proposal.png)
 -->
 
 ---
@@ -63,8 +59,6 @@ Two things in the log caught my attention specifically. NFC integration has been
 
 The reason this matters to me is that it is the clearest example I have seen in this ecosystem of the thing Phroi was pushing me toward: it solves a real merchant problem, and being on CKB makes the product better rather than just making it sound crypto-native.
 
-<!-- Add screenshots to ../images/week-13/ and uncomment
-![BlackBox dev log](../images/week-13/blackbox-devlog.png)
 -->
 
 ---
@@ -106,7 +100,7 @@ The advantage here is that I am extending something I already built and understa
 
 The third option stays closer to the week 12 thread and builds something CKB-native directly on iCKB. This is the least defined of the three and needs another round of thinking before it can be pitched, but after this week's reading I at least understand the primitives well enough to have the conversation.
 
-There is obvious overlap between this and option 2 — a SafeLock that earns yield while locked *is* partly an iCKB dApp. Whether they stay separate or collapse into one project is something I need to resolve.
+There is obvious overlap between this and option 2 — a SafeLock that earns yield while locked _is_ partly an iCKB dApp. Whether they stay separate or collapse into one project is something I need to resolve.
 
 ---
 
@@ -125,10 +119,10 @@ What I need to resolve next:
 
 ## What I Learned
 
-- Reading a protocol properly is very different from reading *about* it; almost everything interesting in iCKB is in the constraint handling, not the pitch.
+- Reading a protocol properly is very different from reading _about_ it; almost everything interesting in iCKB is in the constraint handling, not the pitch.
 - CKB scripts cannot read the header of the block they land in, which is why iCKB mints in two phases. That single limitation explains most of the receipt cell design.
 - When a protocol cannot enforce a rule, it can price the rule instead — the 10% skim on oversized deposits does the work a hard check cannot.
-- Denominating a standard size in the *stable* unit rather than the inflating one is what keeps deposits fungible over time.
+- Denominating a standard size in the _stable_ unit rather than the inflating one is what keeps deposits fungible over time.
 - A project earns the right to be on-chain by solving something concrete; BlackBox reads as credible because the chain removes a trusted middleman from real payments.
 - My strongest capstone is most likely where my existing skill (Android/JVM) overlaps with an actual gap in the ecosystem, rather than wherever the theory is most exciting.
 
